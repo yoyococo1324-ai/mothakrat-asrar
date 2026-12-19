@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100b1c">
+<title>مذكرات أسرار | يوسف</title>
+<style>
+:root{--bg:#0b0812;--panel:#151020;--panel2:#1d1630;--purple:#a78bfa;--pink:#e9a8ff;--text:#f5efff;--muted:#b8accb;--line:#302443;--danger:#ff879e}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 5%,#352052 0,transparent 34%),radial-gradient(ellipse at 85% 35%,#21163e 0,transparent 30%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:57px 57px;mask-image:linear-gradient(#000,transparent)}
+.wrap{width:min(960px,92%);margin:auto;padding:34px 0 60px;position:relative}.brand{text-align:center;margin:12px 0 30px}.moon{font-size:38px}.brand h1{margin:8px 0;font-size:clamp(28px,6vw,44px);letter-spacing:.3px;background:linear-gradient(90deg,#fff,#d7b6ff,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}.brand p{color:var(--muted);margin:8px 0}.card{background:linear-gradient(145deg,rgba(30,22,47,.96),rgba(17,13,27,.96));border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 18px 60px #0007}.center{max-width:480px;margin:0 auto;text-align:center}.hidden{display:none!important}h2{margin-top:0}label{display:block;text-align:right;color:var(--muted);font-size:14px;margin:14px 0 7px}input,textarea,select{width:100%;background:#0e0a17;border:1px solid #3a2b50;border-radius:12px;padding:13px;color:var(--text);font:inherit;outline:none}input:focus,textarea:focus{border-color:var(--purple);box-shadow:0 0 0 3px #a78bfa22}textarea{min-height:180px;resize:vertical;line-height:1.8}button{border:0;border-radius:12px;padding:12px 17px;background:linear-gradient(110deg,#8b5cf6,#bd79e8);color:white;font:inherit;font-weight:bold;cursor:pointer}button:hover{filter:brightness(1.12)}button.secondary{background:#2a203b;border:1px solid #49365f;color:#eee}button.danger{background:#542337;border:1px solid #873c57}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}.actions button{flex:1}.hint{color:var(--muted);font-size:13px;line-height:1.8}.error{color:var(--danger);min-height:22px;font-size:14px}.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}.topbar h2{margin:0}.stats{color:var(--muted);font-size:14px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.entry{background:#100c19;border:1px solid var(--line);border-radius:15px;padding:16px;margin-top:12px}.entry h3{margin:0 0 8px;font-size:18px}.entry p{color:#d5cbe2;white-space:pre-wrap;line-height:1.7;max-height:110px;overflow:hidden;margin:0}.entry small{color:var(--muted)}.entry .actions{margin-top:12px}.entry .actions button{padding:9px;font-size:13px}.empty{text-align:center;color:var(--muted);padding:28px}.toolbar{display:flex;gap:10px;flex-wrap:wrap}.toolbar input{flex:1;min-width:180px}.footer{text-align:center;color:#857995;font-size:12px;margin-top:22px}@media(max-width:650px){.grid{grid-template-columns:1fr}.card{padding:18px}.wrap{padding-top:18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="brand"><div class="moon">🌙</div><h1>مذكرات أسرار</h1><p>عالم يوسف الخاص... حيث للكلمات مكان آمن.</p></header>
+
+  <section id="setup" class="card center hidden">
+    <h2>مرحبًا يا يوسف ✨</h2>
+    <p class="hint">أنشئ كلمة مرور رئيسية لفتح مذكراتك. اختر كلمة قوية واحفظها؛ لا توجد طريقة لاستعادتها إذا نسيتها.</p>
+    <label for="newPass">كلمة المرور</label><input id="newPass" type="password" autocomplete="new-password" placeholder="8 أحرف أو أكثر">
+    <label for="confirmPass">تأكيد كلمة المرور</label><input id="confirmPass" type="password" autocomplete="new-password" placeholder="اكتبها مرة أخرى">
+    <div class="actions"><button id="createVault">إنشاء دفتري</button></div><div id="setupError" class="error"></div>
+    <p class="hint">تُشفّر المذكرات قبل حفظها في هذا المتصفح. لا تشارك كلمة المرور مع أحد.</p>
+  </section>
+
+  <section id="login" class="card center hidden">
+    <h2>🔐 أهلًا بعودتك يا يوسف</h2><p class="hint">دفترك السري ينتظرك.</p>
+    <label for="pass">كلمة المرور الرئيسية</label><input id="pass" type="password" autocomplete="current-password" placeholder="كلمة المرور">
+    <div class="actions"><button id="unlock">فتح مذكراتي</button></div><div id="loginError" class="error"></div>
+  </section>
+
+  <main id="app" class="hidden">
+    <div class="topbar"><div><h2>مساحتك الخاصة 🖤</h2><div class="stats" id="count">0 مذكرات</div></div><button class="secondary" id="lock">قفل الدفتر</button></div>
+    <div class="grid">
+      <section class="card">
+        <h2 id="formHeading">✍️ سر جديد</h2>
+        <label for="title">عنوان المذكرة</label><input id="title" maxlength="90" placeholder="اكتب عنوانًا...">
+        <label for="kind">نوع الكتابة</label><select id="kind"><option>سر</option><option>مذكرات يومية</option><option>فضفضة</option><option>خاطرة</option></select>
+        <label for="body">اكتب ما بداخلك</label><textarea id="body" placeholder="هنا مساحتك، اكتب براحتك..."></textarea>
+        <div class="actions"><button id="save">حفظ المذكرة</button><button class="secondary hidden" id="cancelEdit">إلغاء التعديل</button></div><div id="saveError" class="error"></div>
+      </section>
+      <section class="card">
+        <div class="topbar"><h2>📚 مذكراتي</h2></div>
+        <div class="toolbar"><input id="search" placeholder="ابحث في مذكراتك..."></div>
+        <div id="entries"></div>
+      </section>
+    </div>
+    <p class="footer">مذكرات أسرار · مساحة شخصية ليوسف</p>
+  </main>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='youssef_secret_diary_v1';
+let cryptoKey=null, entries=[], editingId=null;
+const enc=new TextEncoder(), dec=new TextDecoder();
+function b64(bytes){return btoa(String.fromCharCode(...new Uint8Array(bytes)))}
+function unb64(s){return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}
+async function derive(password,salt){
+ const material=await crypto.subtle.importKey('raw',enc.encode(password),'PBKDF2',false,['deriveKey']);
+ return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:250000,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+}
+async function encryptData(data,key){
+ const iv=crypto.getRandomValues(new Uint8Array(12));
+ const cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,enc.encode(JSON.stringify(data)));
+ return {iv:b64(iv),cipher:b64(cipher)};
+}
+async function decryptData(record,key){
+ const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(record.iv)},key,unb64(record.cipher));
+ return JSON.parse(dec.decode(plain));
+}
+function show(id){['setup','login','app'].forEach(x=>$(x).classList.toggle('hidden',x!==id))}
+function readRecord(){try{return JSON.parse(localStorage.getItem(KEY))}catch{return null}}
+async function createVault(){
+ const p=$('newPass').value, c=$('confirmPass').value;
+ $('setupError').textContent='';
+ if(p.length<8){$('setupError').textContent='كلمة المرور لازم تكون 8 أحرف على الأقل.';return}
+ if(p!==c){$('setupError').textContent='كلمتا المرور غير متطابقتين.';return}
+ try{
+  const salt=crypto.getRandomValues(new Uint8Array(16));cryptoKey=await derive(p,salt);
+  const payload=await encryptData([],cryptoKey);
+  localStorage.setItem(KEY,JSON.stringify({salt:b64(salt),...payload}));
+  entries=[];$('newPass').value='';$('confirmPass').value='';show('app');render();
+ }catch(e){$('setupError').textContent='تعذر إنشاء الدفتر. افتح الصفحة في متصفح حديث يدعم التشفير.'}
+}
+async function unlock(){
+ $('loginError').textContent='';
+ try{const rec=readRecord();cryptoKey=await derive($('pass').value,unb64(rec.salt));entries=await decryptData(rec,cryptoKey);$('pass').value='';show('app');render()}
+ catch(e){cryptoKey=null;$('loginError').textContent='كلمة المرور غير صحيحة أو تعذر فك تشفير البيانات.'}
+}
+async function persist(){
+ const rec=readRecord(), payload=await encryptData(entries,cryptoKey);
+ localStorage.setItem(KEY,JSON.stringify({salt:rec.salt,...payload}));
+}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function resetForm(){editingId=null;$('title').value='';$('body').value='';$('kind').value='سر';$('formHeading').textContent='✍️ سر جديد';$('save').textContent='حفظ المذكرة';$('cancelEdit').classList.add('hidden')}
+function render(){
+ $('count').textContent=entries.length+' مذكرة محفوظة';
+ const q=$('search').value.trim().toLowerCase();
+ const filtered=[...entries].sort((a,b)=>b.updated-a.updated).filter(e=>(e.title+' '+e.body+' '+e.kind).toLowerCase().includes(q));
+ $('entries').innerHTML=filtered.length?filtered.map(e=>`<article class="entry"><h3>${escapeHTML(e.title||'بدون عنوان')}</h3><small>${escapeHTML(e.kind)} · ${new Date(e.updated).toLocaleString('ar-EG')}</small><p>${escapeHTML(e.body)}</p><div class="actions"><button class="secondary" data-open="${e.id}">قراءة / تعديل</button><button class="danger" data-delete="${e.id}">حذف</button></div></article>`).join(''):'<div class="empty">لا توجد مذكرات هنا بعد.<br>ابدأ بكتابة أول صفحة ✨</div>';
+}
+$('createVault').onclick=createVault;$('unlock').onclick=unlock;
+$('save').onclick=async()=>{
+ $('saveError').textContent='';const title=$('title').value.trim(),body=$('body').value.trim();
+ if(!body){$('saveError').textContent='اكتب شيئًا قبل الحفظ.';return}
+ if(editingId){const e=entries.find(x=>x.id===editingId);Object.assign(e,{title,body,kind:$('kind').value,updated:Date.now()})}
+ else entries.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),title,body,kind:$('kind').value,updated:Date.now()});
+ try{await persist();resetForm();render()}catch(e){$('saveError').textContent='تعذر حفظ المذكرة. تأكد أن المتصفح يسمح بالتخزين.'}
+};
+$('cancelEdit').onclick=resetForm;$('search').oninput=render;
+$('entries').onclick=async ev=>{
+ const open=ev.target.dataset.open, del=ev.target.dataset.delete;
+ if(open){const e=entries.find(x=>x.id===open);if(!e)return;editingId=e.id;$('title').value=e.title;$('body').value=e.body;$('kind').value=e.kind;$('formHeading').textContent='🖊️ تعديل المذكرة';$('save').textContent='حفظ التعديلات';$('cancelEdit').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'})}
+ if(del){if(!confirm('هل تريد حذف هذه المذكرة نهائيًا؟'))return;entries=entries.filter(x=>x.id!==del);await persist();render()}
+};
+$('lock').onclick=()=>{cryptoKey=null;entries=[];resetForm();$('search').value='';show('login')};
+const record=readRecord();
+if(!window.crypto||!crypto.subtle){show('login');$('loginError').textContent='هذا المتصفح لا يدعم التشفير المطلوب. جرّب فتح الموقع عبر اتصال HTTPS.'}
+else show(record?'login':'setup');
+</script>
+</body>
+</html>
